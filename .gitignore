@@ -11,3 +11,7 @@ backend/.env
 temp_*/
 .DS_Store
 Thumbs.db
+
+# Ignore uploaded files
+backend/uploads/*
+!backend/uploads/.gitkeep
