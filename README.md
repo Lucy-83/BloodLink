@@ -105,6 +105,39 @@
 
 ![Admin](assets/HomePage.png)
 
+## 🏗️ System Architecture
+
+```text
+                        +----------------------+
+                        |      End Users       |
+                        | Donors • Patients    |
+                        +----------+-----------+
+                                   |
+                                   |
+                                   ▼
+                    +----------------------------+
+                    |      Frontend (HTML/CSS/JS)|
+                    |  UI • Forms • Dashboard    |
+                    +-------------+--------------+
+                                  |
+                             HTTP Requests
+                                  |
+                                  ▼
+                    +----------------------------+
+                    |     Express.js Backend      |
+                    | Authentication • Matching   |
+                    | OTP • Notifications         |
+                    +-------------+--------------+
+                                  |
+             +--------------------+--------------------+
+             |                    |                    |
+             ▼                    ▼                    ▼
+     +---------------+   +----------------+   +----------------+
+     | data.json     |   | Multer Uploads |   | Nodemailer OTP |
+     | User Records  |   | Documents      |   | Email Alerts   |
+     +---------------+   +----------------+   +----------------+
+```
+
 ## 📂 Folder Structure
 
 ```text
@@ -127,6 +160,27 @@ BloodLink
 └── .gitignore
 ```
 
+## 🔄 Workflow
+
+1. User registers using OTP verification.
+2. Donor profile is created with blood group and location.
+3. Patient submits a blood request.
+4. Backend filters eligible donors.
+5. Donors are ranked using distance, trust score, and cooldown status.
+6. Email notifications are sent to matched donors.
+7. Admin can monitor requests and platform activity.
+
+## 💡 Technical Highlights
+
+- Geographic donor matching using the Haversine Formula
+- 90-day donor cooldown validation
+- OTP authentication using Nodemailer
+- Secure admin dashboard
+- File uploads using Multer
+- Real-time donor ranking algorithm
+- Responsive mobile-first interface
+- Dark/Light mode support
+
 ## 🧠 Smart Donor Ranking
 
 The platform uses a proprietary algorithm to rank potential donors for any given request:
@@ -135,6 +189,37 @@ Score = (distance/100 × 60) + (1 - responseRate/100 × 20) + (cooldownActive ×
 ```
 *A lower score indicates a better match. The system prioritizes geographic proximity and historical donor reliability while heavily penalizing donors who are currently in their 90-day health cooldown period.*
 
+## 📚 Challenges & Learnings
+
+While building Blood Seek, I learned:
+
+- Designing REST APIs with Express.js
+- Managing file uploads securely
+- Building OTP authentication
+- Implementing geographic calculations
+- Structuring a full-stack application
+- Improving UI responsiveness
+- Organizing code for maintainability
+
+## 🚀 Future Improvements
+
+- Replace JSON storage with MongoDB
+- Add JWT-based authentication
+- Integrate Twilio for SMS notifications
+- Deploy on Render and Vercel
+- AI-based blood demand prediction
+- Hospital portal
+- Live donor tracking
+- Push notifications
+
 ## 📄 License
 
 This project is licensed under a **PROPRIETARY** license. All rights reserved.
+
+## 👨‍💻 Author
+
+**Ankit Kumar**
+
+Engineering Student | Full-Stack Developer | AI Enthusiast
+
+GitHub: https://github.com/Lucy-83
