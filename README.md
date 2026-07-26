@@ -1,28 +1,32 @@
 <div align="center">
-  <h1>🩸 Blood Seek v2.0</h1>
+  <h1>🩸 Blood Link </h1>
   <p><strong>Real-Time Blood Donation Matchmaking System</strong></p>
   <p>Connecting blood donors with hospitals and patients in urgent need through smart geographic matching.</p>
 </div>
 
+![Node.js](https://img.shields.io/badge/Node.js-22.x-339933?logo=node.js&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-Backend-000000?logo=express&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-Frontend-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-Styling-1572B6?logo=css3&logoColor=white)
+![License](https://img.shields.io/badge/License-Proprietary-red)
 ---
+
+## 📑 Table of Contents
+
+- [Overview](#-overview)
+- [Features](#-key-features)
+- [Technology Stack](#-technology-stack)
+- [Getting Started](#-getting-started)
+- [Screenshots](#-screenshots)
+- [Architecture](#-architecture)
+- [Folder Structure](#-folder-structure)
+- [Future Improvements](#-future-improvements)
+- [License](#-license)
 
 ## 📋 Overview
 
 **Blood Seek** is a modern, real-time blood donation platform designed to bridge the gap between emergency blood requirements and available donors. By leveraging a smart geographic ranking algorithm, strict health compliance features (like a 90-day cooldown), and a robust trust-scoring system, Blood Seek ensures rapid, reliable, and safe blood supply fulfillment.
-
-## 📸 Screenshots
-
-### Landing Page
-
-![Home](assets/LandingPage.png)
-
-### Map View
-
-![Request](assets/MapView.png)
-
-### Home Page
-
-![Admin](assets/HomePage.png)
 
 ## ✨ Key Features
 
@@ -86,6 +90,42 @@
    - Admin Dashboard: `http://localhost:5000/admin?secret=bl-secret-2025`
 
 *(Note: If email credentials are not provided, the application runs in Demo Mode and prints OTPs to the server console.)*
+
+## 📸 Screenshots
+
+### Landing Page
+
+![Home](assets/LandingPage.png)
+
+### Map View
+
+![Request](assets/MapView.png)
+
+### Home Page
+
+![Admin](assets/HomePage.png)
+
+## 📂 Folder Structure
+
+```text
+BloodLink
+│
+├── assets/               # README screenshots
+├── backend/
+│   ├── server.js
+│   ├── data.json
+│   ├── uploads/
+│   └── package.json
+│
+├── frontend/
+│   ├── index.html
+│   ├── admin.html
+│   ├── app.js
+│   └── style.css
+│
+├── README.md
+└── .gitignore
+```
 
 ## 🧠 Smart Donor Ranking
 
