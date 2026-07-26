@@ -10,6 +10,20 @@
 
 **Blood Seek** is a modern, real-time blood donation platform designed to bridge the gap between emergency blood requirements and available donors. By leveraging a smart geographic ranking algorithm, strict health compliance features (like a 90-day cooldown), and a robust trust-scoring system, Blood Seek ensures rapid, reliable, and safe blood supply fulfillment.
 
+## 📸 Screenshots
+
+### Landing Page
+
+![Home](assets/LandingPage.png)
+
+### Map View
+
+![Request](assets/MapView.png)
+
+### Home Page
+
+![Admin](assets/HomePage.png)
+
 ## ✨ Key Features
 
 - 📍 **Smart Geographic Matching**: Uses the Haversine formula to find compatible donors within a 30km radius, ranked by distance and reliability.
