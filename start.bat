@@ -8,7 +8,7 @@ echo Starting Backend Server...
 start cmd /k "cd backend && npm start"
 
 echo Starting Frontend Server...
-start cmd /k "cd frontend1 && npx serve ."
+start cmd /k "cd frontend && npx serve ."
 
 echo.
 echo Both servers are starting in new windows!

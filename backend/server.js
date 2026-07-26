@@ -1287,7 +1287,7 @@ app.post('/api/verify-face', async (req,res) => {
 });
 
 /* ── Static files ── */
-const frontendDir = path.join(__dirname, '../frontend1');
+const frontendDir = path.join(__dirname, '../frontend');
 if (fs.existsSync(frontendDir)) {
   app.use(express.static(frontendDir));
 }
