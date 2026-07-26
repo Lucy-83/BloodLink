@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="BLOOD SEEK — Platform for Urgent Life-Saving Emergency Donations"/>
+<title>BLOOD SEEK — Real-Time Blood Donation Matchmaking</title>
+<!-- System fonts used — no external font import needed -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="style.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+var API = 'http://localhost:5000/api';
+window.blFulfill=async function(reqId,btn){
+  const tok=window.__blToken;
+  if(!tok){alert('Please sign in.');return;}
+  if(!confirm('Mark this request as fulfilled? It will be removed from the map.'))return;
+  btn.disabled=true;btn.textContent='Updating...';
+  try{
+    const r=await fetch(API+'/requests/'+reqId+'/fulfill',{method:'PATCH',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({})});
+    const d=await r.json();
+    if(d.success){btn.textContent='✅ Fulfilled!';btn.style.background='#15803D';btn.closest('.leaflet-popup')?.querySelector('.leaflet-popup-close-button')?.click();}
+    else{btn.textContent='❌ '+d.message;btn.disabled=false;}
+  }catch(e){btn.textContent='Error';btn.disabled=false;}
+};
+
+window.blReport=async function(reqId,btn){
+  const tok=window.__blToken;
+  if(!tok){alert('Please sign in to report a request.');return;}
+  const reasons=['Fake request — no such patient','Scam — asked for money','Wrong information','Already fulfilled','Other'];
+  const reason=prompt('Report this request as suspicious?\n\nSelect a reason:\n'+reasons.map((r,i)=>(i+1)+'. '+r).join('\n')+'\n\nEnter reason number (1-5):');
+  if(!reason)return;
+  const idx=parseInt(reason)-1;
+  const reasonText=reasons[idx]||reason;
+  btn.disabled=true;btn.textContent='Reporting...';
+  try{
+    const r=await fetch(API+'/requests/'+reqId+'/report',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({reason:reasonText,reportedBy:window.__blUserId||'user'})});
+    const d=await r.json();
+    if(d.success){
+      btn.textContent='⚠️ Reported';btn.style.background='rgba(245,158,11,0.2)';btn.style.color='#F59E0B';
+      if(d.autoFlagged)btn.textContent='🚩 Removed';
+    }else{btn.textContent='❌ '+d.message;btn.disabled=false;}
+  }catch(e){btn.textContent='Error';btn.disabled=false;}
+};
+
+window.blPledge=async function(reqId,btn){
+  const tok=window.__blToken;
+  if(!tok){alert('Please sign in to pledge donation.');return;}
+  btn.disabled=true;btn.textContent='Sending...';
+  try{
+    const r=await fetch(API+'/requests/'+reqId+'/respond',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok}});
+    const d=await r.json();
+    if(d.success){btn.textContent='✅ Pledged!';btn.style.background='#15803D';}
+    else{btn.textContent='❌ '+d.message;btn.disabled=false;}
+  }catch(e){btn.textContent='Error';btn.disabled=false;}
+};
+
+</script>
+
+<script type="text/babel" src="app.js"></script>
+</body>
+</html>
